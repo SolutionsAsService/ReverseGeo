@@ -1,0 +1,23 @@
+<% content_for :title, "API · ReverseGeo" %>
+<% content_for :desc, "Two JSON endpoints: one point or up to 500. No key, no signup." %>
+<% content_for :body_class, "inner" %>
+<section class="pagehead"><div class="wrap"><h1>API</h1><p>Two JSON endpoints. No key. Limit: 240 requests a minute per address.</p></div></section>
+<section class="prose"><div class="wrap">
+  <h2>One point</h2>
+  <pre><code>curl "<%= request.base_url %>/api/lookup?lat=<%= @example[:lat] %>&amp;lng=<%= @example[:lng] %>"</code></pre>
+  <pre><code><%= JSON.pretty_generate(@example) %></code></pre>
+  <h2>Up to 500 points</h2>
+  <pre><code>curl -X POST <%= request.base_url %>/api/lookups \
+  -H "Content-Type: application/json" \
+  -d '{"points":[{"lat":48.22,"lng":16.38},{"lat":-45,"lng":-140}]}'</code></pre>
+  <p>Each result has the same fields as a single lookup, or an <code>error</code> for a bad pair. A bad pair never fails the others.</p>
+  <h2>Fields</h2>
+  <table class="cols"><tbody>
+    <tr><td><code>iso_a3</code></td><td>Three-letter ISO code of the country whose land or exclusive economic zone holds the point. <code>null</code> in open ocean.</td></tr>
+    <tr><td><code>name</code></td><td>The zone's name, for example <code>Austria</code> or <code>Joint regime Colombia/Jamaica</code>.</td></tr>
+    <tr><td><code>zone</code></td><td><code>sovereign</code>, <code>joint_regime</code>, <code>conflict_zone</code> or <code>none</code>.</td></tr>
+  </tbody></table>
+  <p>Errors are <code>422</code> with <code>{"error": "..."}</code>. Latitude runs -90 to 90, longitude -180 to 180.</p>
+  <h2>Reading an answer</h2>
+  <p>Zones include the sea out to 200 nautical miles, so a point in the mid-Atlantic can answer <code>BRA</code>. A point where two claims overlap gets the first matching zone in the file.</p>
+</div></section>

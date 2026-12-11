@@ -13,6 +13,28 @@ geo = ReverseGeo.new # Creates a ReverseGeo object which can be used for reverse
 geo.country(lat: 48.2206849, lng: 16.3800599) # => 'AUT'
 ```
 
+Web app
+------------
+
+`web/` is a Rails 8 app around the gem: a lookup page with a map, a batch page (up to 500 points), and a JSON API. The gem itself is unchanged.
+
+```sh
+cd web
+bundle install          # needs libgeos-dev (apt) or geos (brew)
+bin/rails server        # http://localhost:3000
+bin/rails test
+bundle exec rake map:build   # redraws the splash map from the gem's polygons
+```
+
+```sh
+curl "http://localhost:3000/api/lookup?lat=48.2206849&lng=16.3800599"
+# {"lat":48.2206849,"lng":16.3800599,"iso_a3":"AUT","name":"Austria","zone":"sovereign"}
+```
+
+`POST /api/lookups` takes `{"points":[{"lat":..,"lng":..}]}` (max 500). Open ocean answers `null`; the polygons date from 2014 and include sea zones out to 200 nautical miles.
+
+Unlike a static site, this needs a server. `web/Dockerfile` builds one (production needs `SECRET_KEY_BASE`; set `FORCE_SSL=0 ASSUME_SSL=0` to run it over plain http).
+
 Copyright & License
 ------------
 

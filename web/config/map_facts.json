@@ -1,0 +1,11 @@
+{
+  "zones": 258,
+  "codes": 239,
+  "kinds": {
+    "conflict": 3,
+    "joint": 3,
+    "zone": 252
+  },
+  "vertices_source": 148302,
+  "vertices_drawn": 10036
+}

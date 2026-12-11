@@ -1,0 +1,16 @@
+<% content_for :title, "About · ReverseGeo" %>
+<% content_for :body_class, "inner" %>
+<section class="pagehead"><div class="wrap"><h1>About</h1></div></section>
+<section class="prose"><div class="wrap">
+  <h2>What it does</h2>
+  <p>ReverseGeo is a Ruby gem that maps a latitude and longitude to a three-letter ISO country code, fully in memory, with no external service. This site is a Rails app around that gem. The gem is unchanged.</p>
+  <h2>The data</h2>
+  <p><%= @facts[:zones] %> zones carrying <%= @facts[:codes] %> distinct country codes: <%= @facts[:kinds][:zone] %> sovereign zones, <%= @facts[:kinds][:joint] %> joint regimes and <%= @facts[:kinds][:conflict] %> conflict zones. The gem searches the zones in file order and returns the first that contains the point, using the original <%= number_with_delimiter(@facts[:vertices_source]) %> vertices. The map on the home page is a drawing of the same polygons simplified to <%= number_with_delimiter(@facts[:vertices_drawn]) %> vertices; lookups never use the drawing.</p>
+  <h2>Limits</h2>
+  <ul><li>The polygons date from 2014. Borders and claims have moved since.</li><li>A point inside overlapping zones gets the first match, not every match.</li><li>Open ocean beyond the zones answers <code>null</code>.</li></ul>
+  <h2>Run it</h2>
+  <pre><code>cd web
+bundle install   # needs libgeos-dev
+bin/rails server</code></pre>
+  <p>The map is regenerated with <code>bundle exec rake map:build</code>.</p>
+</div></section>

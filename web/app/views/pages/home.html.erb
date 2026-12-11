@@ -1,0 +1,40 @@
+<% content_for :body_class, "home" %>
+<% content_for :scripts do %><%= javascript_include_tag "lookup", defer: true %><% end %>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
+  <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#4a1236"/><rect width="2.4" height="6" fill="#ec3fa3"/></pattern>
+</defs></svg>
+<section class="hero"><div class="wrap">
+  <h1><span>Coordinates in.</span> <span class="lit">Country code out.</span></h1>
+  <p class="hint">Tap the map, pick a place, or type coordinates.</p>
+  <div class="stage">
+      <div class="mapwrap" id="mapwrap">
+        <%= render "pages/world_map" %>
+        <% @samples.each_with_index do |s, i| %><i class="pin" data-i="<%= i %>" aria-hidden="true" style="left:<%= ((s[:lng] + 180) / 360 * 100).round(2) %>%;top:<%= ((90 - s[:lat]) / 180 * 100).round(2) %>%"></i><% end %>
+        <i class="pin live" id="livepin" aria-hidden="true" hidden></i>
+      </div>
+      <form class="readout" id="lookupform" novalidate>
+        <div class="coords">
+          <label>Latitude<input id="lat" name="lat" inputmode="decimal" autocomplete="off" value="48.2207" aria-describedby="err"></label>
+          <label>Longitude<input id="lng" name="lng" inputmode="decimal" autocomplete="off" value="16.3801"></label>
+        </div>
+        <div class="acts"><button type="submit">Look up</button><button type="button" class="ghost" id="locate">Use my location</button></div>
+        <p id="err" class="err" role="alert"></p>
+        <p class="scope">2014 polygons. Sea zones out to 200 nm count as the country; open ocean answers none.</p>
+        <div class="answer" id="answer" aria-live="polite">
+          <output class="iso" id="iso">AUT</output>
+          <p class="zn" id="zname">Austria</p>
+          <p class="kind" id="kind"><span class="glyph g-sov" aria-hidden="true"></span><span id="kindtext">Country or its sea zone</span></p>
+        </div>
+      </form>
+      <ul class="samples" aria-label="Try a place">
+        <% @samples.each_with_index do |s, i| %>
+          <li><button type="button" class="chip" data-lat="<%= s[:lat] %>" data-lng="<%= s[:lng] %>" data-i="<%= i %>"><b><%= s[:name] %></b><span><%= s[:iso] || "none" %></span></button></li>
+        <% end %>
+      </ul>
+      <p class="key"><span class="k k-sov"></span> country or its sea zone <span class="k k-joint"></span> joint regime <span class="k k-conf"></span> conflict zone. Select the map or a place, or use the coordinate fields with the keyboard; the answer comes from the real polygons.</p>
+      <nav class="topics" aria-label="More">
+        <a href="<%= batch_path %>" class="tp"><b>Batch</b><strong>500</strong><span>points in one paste or one request</span></a>
+        <a href="<%= docs_path %>" class="tp"><b>API</b><strong>GET</strong><span>/api/lookup?lat=&amp;lng=, JSON back</span></a>
+        <a href="<%= about_path %>" class="tp"><b>Data</b><strong><%= @facts[:zones] %></strong><span>zones, <%= @facts[:codes] %> country codes</span></a>
+      </nav>
+  </div></section>

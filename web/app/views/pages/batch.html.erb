@@ -1,0 +1,13 @@
+<% content_for :title, "Batch lookup · ReverseGeo" %>
+<% content_for :desc, "Paste up to 500 latitude and longitude pairs and get a country code for each." %>
+<% content_for :body_class, "inner" %>
+<% content_for :scripts do %><%= javascript_include_tag "batch", defer: true %><% end %>
+<section class="pagehead"><div class="wrap"><h1>Batch</h1>
+  <p>One pair per line, latitude then longitude, separated by a comma, space or tab. Up to 500 lines. Results keep the order you pasted.</p>
+  <form id="batchform" class="batch" novalidate>
+    <label for="pts">Points</label>
+    <textarea id="pts" rows="8" spellcheck="false" placeholder="48.2206849, 16.3800599&#10;35.68, 139.69&#10;-33.92, 18.42"></textarea>
+    <div class="acts"><button type="submit">Look up</button><button type="button" class="ghost" id="fill">Paste an example</button><button type="button" class="ghost" id="dl" hidden>Download CSV</button></div>
+    <p id="bsum" class="sum" aria-live="polite"></p>
+  </form></div></section>
+<section class="results"><div class="wrap"><div class="tablewrap"><table class="res" id="res" hidden><thead><tr><th>Lat</th><th>Lng</th><th>ISO</th><th>Zone</th><th>Kind</th></tr></thead><tbody></tbody></table></div></div></section>
