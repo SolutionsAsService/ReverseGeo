@@ -62,14 +62,14 @@
   zn.textContent=r.name||'Beyond every zone';var k=KIND[r.zone]||KIND.none;
   kind.firstElementChild.className='glyph '+k[0];kt.textContent=k[1]+' · '+r.lat.toFixed(3)+', '+r.lng.toFixed(3);
   lat.value=r.lat.toFixed(4);lng.value=r.lng.toFixed(4);live.hidden=false;place(live,r.lat,r.lng);
-  if(!quiet){try{history.replaceState(null,'','?lat='+r.lat.toFixed(4)+'&lng='+r.lng.toFixed(4))}catch(x){}remember(r)}
+  if(!quiet){try{history.replaceState(null,'','?lat='+r.lat.toFixed(4)+'&lng='+r.lng.toFixed(4))}catch(x){}}
  }
  function look(la,ln,quiet){
   return fetch('/api/lookup?lat='+encodeURIComponent(la)+'&lng='+encodeURIComponent(ln)).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'lookup failed');return j})}).then(function(r){show(r,quiet)}).catch(function(e){err.textContent=e.message})
  }
- function mark(i){document.querySelectorAll('.samples .chip').forEach(function(c){c.classList.toggle('on',c.dataset.i===String(i))});pins.forEach(function(p){p.classList.toggle('on',p.dataset.i===String(i))})}
+ function mark(i){var t=$('try');if(t&&i===-1)t.value=''}
  form.addEventListener('submit',function(e){e.preventDefault();mark(-1);look(lat.value.trim(),lng.value.trim())});
- document.querySelectorAll('.samples .chip').forEach(function(c){c.addEventListener('click',function(){mark(c.dataset.i);look(c.dataset.lat,c.dataset.lng)})});
+ $('try').addEventListener('change',function(e){var v=e.target.value;if(!v)return;var c=v.split('|');look(c[0],c[1])});
  $('locate').addEventListener('click',function(){
   if(!navigator.geolocation){err.textContent='This browser cannot share a location. Type coordinates instead.';return}
   navigator.geolocation.getCurrentPosition(function(p){mark(-1);look(p.coords.latitude,p.coords.longitude)},function(){err.textContent='Location was not shared. Allow it for this site, or type coordinates.'},{timeout:8000});
@@ -78,12 +78,6 @@
  function copy(text,msg){(navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(function(){say(msg)},function(){say('Copy was blocked by the browser.')})}
  $('copyjson').addEventListener('click',function(){if(current)copy(JSON.stringify(current),'JSON copied.')});
  $('copylink').addEventListener('click',function(){if(current)copy(location.origin+'/?lat='+current.lat.toFixed(4)+'&lng='+current.lng.toFixed(4),'Link copied.')});
- var KEY='reversegeo.recent',rw=$('recentwrap'),rl=$('recent');
- function load(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(x){return[]}}
- function remember(r){var l=load().filter(function(o){return o.lat!==r.lat||o.lng!==r.lng});l.unshift({lat:r.lat,lng:r.lng,iso:r.iso_a3});l=l.slice(0,6);try{localStorage.setItem(KEY,JSON.stringify(l))}catch(x){}draw(l)}
- function draw(l){rl.replaceChildren();rw.hidden=!l.length;l.forEach(function(o){var li=document.createElement('li'),b=document.createElement('button');b.type='button';b.className='chip';
-  var t=document.createElement('b');t.textContent=o.lat.toFixed(1)+', '+o.lng.toFixed(1);var s=document.createElement('span');s.textContent=o.iso||'none';b.appendChild(t);b.appendChild(s);
-  b.addEventListener('click',function(){mark(-1);look(o.lat,o.lng)});li.appendChild(b);rl.appendChild(li)})}
- draw(load());apply();
+ apply();
  var q=new URLSearchParams(location.search);if(q.get('lat')&&q.get('lng'))look(q.get('lat'),q.get('lng'),true);
 })();

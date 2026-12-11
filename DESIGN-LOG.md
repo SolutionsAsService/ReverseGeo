@@ -56,3 +56,10 @@ Owner feedback: the app read as heavy ("fat"). Changes, all CSS and layout, no b
 - The answer is one strip (code, name, copy links) between the search bar and the map, instead of a boxed side panel. The search is one row.
 - Header is a line, not a bar. Topic tiles are three text links. Headline weight 500.
 - Measured: first screen at 1280x800 shows search, answer and the map (map bottom 745); at 375x812 map bottom 530 and answer bottom 345; no sideways scroll; no tap target under 44 px on the four pages at 360 and 390 apart from the inline footer link; no text under 12 px; 7 tests pass; permalink, zoom, click and chip lookups still work. Not re-judged by a panel.
+
+## Round 4: the map is the page
+
+Round 3 was still read as bloated: search bar, answer strip, map, nine pills, legend, scope note and three tiles were stacked. Now:
+- The map fills the page under a slim header; one small panel floats bottom-left over the empty South Pacific (search, answer, place picker, copy links, one-line caveat). On phones the panel sits under the map.
+- Removed: sample pins and pills (now one "Try a place" menu), the recent list, the legend row and the topic tiles (the header already links them).
+- Measured: 1280x800 shows header, whole map and panel with no scroll to the answer; 375 wide no sideways scroll; no tap target under 44 px and no text under 12 px at 360 and 390 on all four pages; permalink, menu, map click, form and keyboard lookups work; 7 tests pass. Not re-judged by a panel.

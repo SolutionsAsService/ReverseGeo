@@ -3,38 +3,33 @@
 <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs>
   <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fbe3f0"/><rect width="2.4" height="6" fill="#d02a86"/></pattern>
 </defs></svg>
-<section class="hero"><div class="wrap">
-  <h1><span>Coordinates in.</span> <span class="lit">Country code out.</span></h1>
-  <form class="bar" id="lookupform" novalidate>
-    <label><span class="lbl">Latitude</span><input id="lat" name="lat" inputmode="decimal" autocomplete="off" value="48.2207" placeholder="Latitude" aria-label="Latitude" aria-describedby="err"></label>
-    <label><span class="lbl">Longitude</span><input id="lng" name="lng" inputmode="decimal" autocomplete="off" value="16.3801" placeholder="Longitude" aria-label="Longitude"></label>
-    <button type="submit">Look up</button>
-    <button type="button" class="ghost" id="locate">My location</button>
-  </form>
-  <p id="err" class="err" role="alert"></p>
-  <div class="answer" id="answer" aria-live="polite">
-    <output class="iso" id="iso">AUT</output>
-    <div class="who"><p class="zn" id="zname">Austria</p>
-      <p class="kind" id="kind"><span class="glyph g-sov" aria-hidden="true"></span><span id="kindtext">Country or its sea zone</span></p></div>
-    <div class="tools"><button type="button" class="link" id="copyjson">Copy JSON</button><button type="button" class="link" id="copylink">Copy link</button><span class="copied" id="copied" role="status"></span></div>
-  </div>
+<section class="app">
   <div class="mapwrap" id="mapwrap">
         <%= render "pages/world_map" %>
-        <% @samples.each_with_index do |s, i| %><i class="pin" data-i="<%= i %>" data-lat="<%= s[:lat] %>" data-lng="<%= s[:lng] %>" aria-hidden="true" style="left:<%= ((s[:lng] + 180) / 360 * 100).round(2) %>%;top:<%= ((90 - s[:lat]) / 180 * 100).round(2) %>%"></i><% end %>
         <i class="pin live" id="livepin" aria-hidden="true" hidden></i>
         <i class="crosshair" id="crosshair" aria-hidden="true" hidden></i>
         <div class="zoom" role="group" aria-label="Map zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zreset" aria-label="Reset map view">&#8962;</button></div>
       </div>
-  <ul class="samples" aria-label="Try a place">
-    <% @samples.each_with_index do |s, i| %>
-      <li><button type="button" class="chip" data-lat="<%= s[:lat] %>" data-lng="<%= s[:lng] %>" data-i="<%= i %>"><b><%= s[:name] %></b><span><%= s[:iso] || "none" %></span></button></li>
-    <% end %>
-  </ul>
-  <div class="recent" id="recentwrap" hidden><h2>Recent</h2><ul id="recent"></ul></div>
-  <p class="scope"><span class="k k-sov"></span>Country or its sea zone <span class="k k-joint"></span>Joint regime <span class="k k-conf"></span>Conflict zone. 2014 polygons; sea zones out to 200 nm count as the country, open ocean answers none.</p>
-  <nav class="topics" aria-label="More">
-    <a href="<%= batch_path %>" class="tp"><b>Batch</b><strong>500</strong><span>points per paste</span></a>
-    <a href="<%= docs_path %>" class="tp"><b>API</b><strong>GET</strong><span>JSON back</span></a>
-    <a href="<%= about_path %>" class="tp"><b>Data</b><strong><%= @facts[:zones] %></strong><span>zones</span></a>
-  </nav>
-</div></section>
+  <div class="panel">
+    <h1>Coordinates in, country code out.</h1>
+    <form class="bar" id="lookupform" novalidate>
+      <input id="lat" name="lat" inputmode="decimal" autocomplete="off" value="48.2207" placeholder="Latitude" aria-label="Latitude" aria-describedby="err">
+      <input id="lng" name="lng" inputmode="decimal" autocomplete="off" value="16.3801" placeholder="Longitude" aria-label="Longitude">
+      <button type="submit">Go</button>
+    </form>
+    <p id="err" class="err" role="alert"></p>
+    <div class="answer" id="answer" aria-live="polite">
+      <output class="iso" id="iso">AUT</output>
+      <div class="who"><p class="zn" id="zname">Austria</p>
+        <p class="kind" id="kind"><span class="glyph g-sov" aria-hidden="true"></span><span id="kindtext">Country or its sea zone</span></p></div>
+    </div>
+    <div class="row">
+      <select id="try" aria-label="Try a place"><option value="">Try a place&hellip;</option>
+        <% @samples.each do |s| %><option value="<%= s[:lat] %>|<%= s[:lng] %>"><%= s[:name] %> (<%= s[:iso] || "none" %>)</option><% end %>
+      </select>
+      <button type="button" class="ghost" id="locate">Locate me</button>
+    </div>
+    <p class="tools"><button type="button" class="link" id="copyjson">Copy JSON</button><button type="button" class="link" id="copylink">Copy link</button><span class="copied" id="copied" role="status"></span></p>
+    <p class="scope">2014 polygons. A sea zone counts as its country; open ocean answers none.</p>
+  </div>
+</section>
