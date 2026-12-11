@@ -5,7 +5,7 @@
   <title><%= content_for(:title) || "ReverseGeo: coordinates to country" %></title>
   <meta name="description" content="<%= content_for(:desc) || "Turn a latitude and longitude into a three-letter ISO country code from 2014 zone polygons. In memory, no external service, one JSON call." %>">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#071a2b">
+  <meta name="theme-color" content="#f8f6f0">
   <%= csrf_meta_tags %>
   <%= csp_meta_tag %>
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <body class="<%= content_for(:body_class) %>">
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
-    <a class="brand" href="<%= root_path %>"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 12h21M12 1.5c3.5 3 3.5 18 0 21M12 1.5c-3.5 3-3.5 18 0 21" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="16.5" cy="8" r="2.2" fill="#ec3fa3"/></svg><span>ReverseGeo</span></a>
+    <a class="brand" href="<%= root_path %>"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M1.5 12h21M12 1.5c3.5 3 3.5 18 0 21M12 1.5c-3.5 3-3.5 18 0 21" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="16.5" cy="8" r="2.2" fill="#d02a86"/></svg><span>ReverseGeo</span></a>
     <nav aria-label="Main">
       <% [["Lookup", root_path], ["Batch", batch_path], ["API", docs_path], ["About", about_path]].each do |label, path| %>
         <%= link_to label, path, "aria-current": (current_page?(path) ? "page" : nil) %>

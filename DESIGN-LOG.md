@@ -47,3 +47,12 @@ Run: a Rails front end for the unchanged gem, with a splash graphic. Run type Fu
 - Deploy: root `Dockerfile` (qualified base image, non-root, `EXPOSE 3000`, health check), `.dockerignore`, no required secret.
 - Measured: 1280x800 map bottom 538; 375x812 map bottom 368, answer bottom 728; mobile floor probe 0 on all four pages at 360 and 390; 7 Rails tests pass; production boot answers and uses about 100 MB.
 - NOT verified: the Docker image was never built (no Docker daemon in this environment), and a Shadw deploy was not run. Not re-judged by the panel.
+
+## Round 3: lighter
+
+Owner feedback: the app read as heavy ("fat"). Changes, all CSS and layout, no behaviour or API change:
+- Dark navy blocks replaced by a paper page with hairline rules; one ink, one teal. Amber and magenta now mark only the joint-regime and conflict zones.
+- Map zones are pale tints on a pale water field; pins are small ink dots.
+- The answer is one strip (code, name, copy links) between the search bar and the map, instead of a boxed side panel. The search is one row.
+- Header is a line, not a bar. Topic tiles are three text links. Headline weight 500.
+- Measured: first screen at 1280x800 shows search, answer and the map (map bottom 745); at 375x812 map bottom 530 and answer bottom 345; no sideways scroll; no tap target under 44 px on the four pages at 360 and 390 apart from the inline footer link; no text under 12 px; 7 tests pass; permalink, zoom, click and chip lookups still work. Not re-judged by a panel.
