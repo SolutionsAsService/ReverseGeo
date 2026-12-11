@@ -7,6 +7,12 @@ module Api
       render json: GeoLookup.call(lat: params[:lat], lng: params[:lng]).to_h
     end
 
+    def preflight
+      response.set_header("Access-Control-Allow-Methods", "POST, OPTIONS")
+      response.set_header("Access-Control-Allow-Headers", "Content-Type")
+      head :no_content
+    end
+
     # POST /api/lookups  {"points":[{"lat":48.22,"lng":16.38}, ...]}  (up to 500)
     def create
       points = params[:points]

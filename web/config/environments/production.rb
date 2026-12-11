@@ -22,6 +22,8 @@ Rails.application.configure do
   # config.asset_host = "http://assets.example.com"
 
   # Assume all access to the app is happening through a SSL-terminating reverse proxy.
+  # The site keeps no sessions or secrets, so a missing SECRET_KEY_BASE gets a per-boot random one instead of a crash.
+  config.secret_key_base = ENV.fetch("SECRET_KEY_BASE") { SecureRandom.hex(64) }
   config.assume_ssl = ENV["ASSUME_SSL"] != "0"
 
   # Force all access to the app over SSL, use Strict-Transport-Security, and use secure cookies.

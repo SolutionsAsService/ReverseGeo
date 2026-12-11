@@ -9,8 +9,10 @@
   <div class="stage">
       <div class="mapwrap" id="mapwrap">
         <%= render "pages/world_map" %>
-        <% @samples.each_with_index do |s, i| %><i class="pin" data-i="<%= i %>" aria-hidden="true" style="left:<%= ((s[:lng] + 180) / 360 * 100).round(2) %>%;top:<%= ((90 - s[:lat]) / 180 * 100).round(2) %>%"></i><% end %>
+        <% @samples.each_with_index do |s, i| %><i class="pin" data-i="<%= i %>" data-lat="<%= s[:lat] %>" data-lng="<%= s[:lng] %>" aria-hidden="true" style="left:<%= ((s[:lng] + 180) / 360 * 100).round(2) %>%;top:<%= ((90 - s[:lat]) / 180 * 100).round(2) %>%"></i><% end %>
         <i class="pin live" id="livepin" aria-hidden="true" hidden></i>
+        <i class="crosshair" id="crosshair" aria-hidden="true" hidden></i>
+        <div class="zoom" role="group" aria-label="Map zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">&minus;</button><button type="button" id="zreset" aria-label="Reset map view">&#8962;</button></div>
       </div>
       <form class="readout" id="lookupform" novalidate>
         <div class="coords">
@@ -24,14 +26,17 @@
           <output class="iso" id="iso">AUT</output>
           <p class="zn" id="zname">Austria</p>
           <p class="kind" id="kind"><span class="glyph g-sov" aria-hidden="true"></span><span id="kindtext">Country or its sea zone</span></p>
+          <div class="acts small"><button type="button" class="ghost" id="copyjson">Copy JSON</button><button type="button" class="ghost" id="copylink">Copy link</button></div>
+          <p class="copied" id="copied" role="status"></p>
         </div>
+        <div class="recent" id="recentwrap" hidden><h2>Recent</h2><ul id="recent"></ul></div>
       </form>
       <ul class="samples" aria-label="Try a place">
         <% @samples.each_with_index do |s, i| %>
           <li><button type="button" class="chip" data-lat="<%= s[:lat] %>" data-lng="<%= s[:lng] %>" data-i="<%= i %>"><b><%= s[:name] %></b><span><%= s[:iso] || "none" %></span></button></li>
         <% end %>
       </ul>
-      <p class="key"><span class="k k-sov"></span> country or its sea zone <span class="k k-joint"></span> joint regime <span class="k k-conf"></span> conflict zone. Select the map or a place, or use the coordinate fields with the keyboard; the answer comes from the real polygons.</p>
+      <p class="key"><span class="k k-sov"></span> country or its sea zone <span class="k k-joint"></span> joint regime <span class="k k-conf"></span> conflict zone. Zoom with + and −, the wheel or a pinch. Keyboard: focus the map, arrows pan, Enter looks up the crosshair.</p>
       <nav class="topics" aria-label="More">
         <a href="<%= batch_path %>" class="tp"><b>Batch</b><strong>500</strong><span>points in one paste or one request</span></a>
         <a href="<%= docs_path %>" class="tp"><b>API</b><strong>GET</strong><span>/api/lookup?lat=&amp;lng=, JSON back</span></a>

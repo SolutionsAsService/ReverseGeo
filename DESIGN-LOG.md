@@ -39,3 +39,11 @@ Run: a Rails front end for the unchanged gem, with a splash graphic. Run type Fu
 
 ## Open
 - No static host files; one panel round; fixes after R1 measured, not re-judged; keyboard and screen reader untested; polygons from 2014.
+
+## Round 2: make it better (owner: "it looks ok do it better")
+- Map: zoom (buttons, wheel, pinch), drag pan, keyboard (arrows, + and -, Enter on a crosshair). A click on the world view was coarse (about 0.36 degrees a pixel); zoomed in it resolves a coastline.
+- Answer: permalink (`/?lat=&lng=`), Copy JSON, Copy link, six recent lookups in localStorage.
+- API: CORS open, one-day cache on GET, preflight for the batch call.
+- Deploy: root `Dockerfile` (qualified base image, non-root, `EXPOSE 3000`, health check), `.dockerignore`, no required secret.
+- Measured: 1280x800 map bottom 538; 375x812 map bottom 368, answer bottom 728; mobile floor probe 0 on all four pages at 360 and 390; 7 Rails tests pass; production boot answers and uses about 100 MB.
+- NOT verified: the Docker image was never built (no Docker daemon in this environment), and a Shadw deploy was not run. Not re-judged by the panel.

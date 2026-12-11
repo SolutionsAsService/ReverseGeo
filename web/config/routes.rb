@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   namespace :api do
     get "lookup", to: "lookups#show"
     post "lookups", to: "lookups#create"
+    match "lookups", to: "lookups#preflight", via: :options
   end
 
   root "pages#home"

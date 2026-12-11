@@ -1,0 +1,7 @@
+.git
+web/log/*
+web/tmp/*
+web/public/assets
+web/.bundle
+web/node_modules
+DESIGN-LOG.md

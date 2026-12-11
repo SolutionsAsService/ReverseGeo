@@ -33,7 +33,16 @@ curl "http://localhost:3000/api/lookup?lat=48.2206849&lng=16.3800599"
 
 `POST /api/lookups` takes `{"points":[{"lat":..,"lng":..}]}` (max 500). Open ocean answers `null`; the polygons date from 2014 and include sea zones out to 200 nautical miles.
 
-Unlike a static site, this needs a server. `web/Dockerfile` builds one (production needs `SECRET_KEY_BASE`; set `FORCE_SSL=0 ASSUME_SSL=0` to run it over plain http).
+Deploy
+------------
+
+A Rails app needs a server, so this repository has a root `Dockerfile` instead of static-site files. Shadw builds a repository that has a `Dockerfile` with podman and runs the image as a container, taking the port from `EXPOSE 3000`; the base image is fully qualified (`docker.io/library/ruby:3.3-slim`) because podman refuses short names. The container needs no secrets (a missing `SECRET_KEY_BASE` gets a random per-boot one) and uses about 100 MB. Health check: `GET /up`.
+
+```sh
+docker build -t reversegeo . && docker run --rm -p 3000:3000 reversegeo
+```
+
+The API sends `Access-Control-Allow-Origin: *` and caches single lookups for a day, so other sites can call it from the browser.
 
 Copyright & License
 ------------

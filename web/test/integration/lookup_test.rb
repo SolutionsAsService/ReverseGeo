@@ -32,6 +32,14 @@ class LookupTest < ActionDispatch::IntegrationTest
     assert_response :unprocessable_entity
   end
 
+  test "the API can be called from a browser on another site" do
+    get "/api/lookup", params: { lat: 48.22, lng: 16.38 }
+    assert_equal "*", response.headers["Access-Control-Allow-Origin"]
+    assert_match(/max-age=86400/, response.headers["Cache-Control"])
+    process :options, "/api/lookups"
+    assert_response :no_content
+  end
+
   test "pages render" do
     %w[/ /batch /api /about].each { |p| get p; assert_response :success, p }
   end
